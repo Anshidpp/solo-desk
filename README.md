@@ -9,8 +9,9 @@ You need Node.js 22 or newer and Git, on a computer.
 
 ## 2. Run
     npm install
-    # Create .env locally and add VITE_SUPABASE_URL and
-    # VITE_SUPABASE_PUBLISHABLE_KEY. Do not commit .env.
+    # Create .env locally with VITE_SUPABASE_URL and
+    # VITE_SUPABASE_PUBLISHABLE_KEY (a local .env.example can be used as a reference).
+    # Do not commit .env or .env.example.
     npm run dev
 
 ## 3. Test
