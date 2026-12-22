@@ -7,6 +7,10 @@ import Dashboard from '@/pages/Dashboard'
 import Placeholder from '@/pages/Placeholder'
 import Settings from '@/pages/Settings'
 import { Login, Register, ForgotPassword, ResetPassword } from '@/pages/auth'
+import { Clients, ClientDetail } from '@/pages/clients'
+import Leads from '@/pages/leads'
+
+const built = ['/', '/clients', '/leads', '/settings']
 
 export default function App() {
   return (
@@ -21,10 +25,13 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>
             <Route index element={<Dashboard />} />
-            {[...mainNav.slice(1), ...moreNav].filter((n) => n.to !== '/settings').map((n) => (
+            <Route path="/clients" element={<Clients />} />
+            <Route path="/clients/:id" element={<ClientDetail />} />
+            <Route path="/leads" element={<Leads />} />
+            <Route path="/settings" element={<Settings />} />
+            {[...mainNav, ...moreNav].filter((n) => !built.includes(n.to)).map((n) => (
               <Route key={n.to} path={n.to} element={<Placeholder label={n.label} icon={n.icon} />} />
             ))}
-            <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>
