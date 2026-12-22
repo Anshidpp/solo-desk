@@ -14,7 +14,7 @@ const loadAll = async () => {
   return { projects, clients, services, tasks }
 }
 
-const fieldsFor = ({ clients, services }) => [
+export const fieldsFor = ({ clients, services }) => [
   { name: 'title', label: 'Project title', required: true },
   { name: 'client_id', label: 'Client', required: true, options: [['', 'Choose a client'], ...clients.map((c) => [c.id, c.name])] },
   { name: 'service_id', label: 'Service category', options: [['', 'None'], ...services.map((s) => [s.id, s.name])] },
