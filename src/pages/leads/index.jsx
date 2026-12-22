@@ -21,6 +21,7 @@ export default function Leads() {
   const [failure, setFailure] = useState('')
   const [busy, setBusy] = useState(false)
   const navigate = useNavigate()
+  const services = useLoad(() => list('services'), 'services')
   const open = (l) => { setFailure(''); setLead(l) }
 
   const run = async (action) => {
@@ -33,8 +34,8 @@ export default function Leads() {
     <>
       <RecordList title="Leads" {...state} statuses={statuses} onAdd={() => open({})} onOpen={open}
         extra={(l) => [l.budget != null && formatINR(l.budget), l.follow_up_on && `follow up ${formatDate(l.follow_up_on)}`].filter(Boolean).map((t) => ` · ${t}`)} />
-      {lead && <Sheet title={lead.id ? lead.name : 'New lead'} onClose={() => setLead(null)}>
-        <RecordForm key={lead.id} fields={fields} initial={lead} onSave={async (v) => { await save('leads', v); setLead(null); await state.reload() }} />
+      {lead && services.data && <Sheet title={lead.id ? lead.name : 'New lead'} onClose={() => setLead(null)}>
+        <RecordForm key={lead.id} fields={[...fields, { name: 'service_id', label: 'Interested service', options: [['', 'None'], ...(services.data ?? []).map((s) => [s.id, s.name])] }]} initial={lead} onSave={async (v) => { await save('leads', v); setLead(null); await state.reload() }} />
         {lead.id && <div className="mt-4 space-y-4">
           <div className="flex gap-2">
             {lead.converted_client_id

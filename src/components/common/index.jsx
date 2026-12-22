@@ -21,7 +21,7 @@ const control = 'min-h-11 w-full rounded-xl border border-border bg-card px-3 te
 
 export function RecordForm({ fields, initial = {}, onSave }) {
   const [failure, setFailure] = useState('')
-  const defaults = Object.fromEntries(fields.map((f) => [f.name, initial[f.name] ?? f.options?.[0] ?? '']))
+  const defaults = Object.fromEntries(fields.map((f) => [f.name, initial[f.name] ?? [f.options?.[0]].flat()[0] ?? '']))
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({ defaultValues: defaults })
 
   const submit = async (values) => {
@@ -44,7 +44,7 @@ export function RecordForm({ fields, initial = {}, onSave }) {
           <label key={name} className="block text-sm">
             {label}
             {options ? (
-              <select className={control} {...props}>{options.map((o) => <option key={o} value={o}>{o.replace('_', ' ')}</option>)}</select>
+              <select className={control} {...props}>{options.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o.replace('_', ' ')]; return <option key={v} value={v}>{t}</option> })}</select>
             ) : type === 'textarea' ? (
               <textarea rows={3} className={control} {...props} />
             ) : (

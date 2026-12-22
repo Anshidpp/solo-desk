@@ -35,6 +35,7 @@ export function ClientDetail() {
   const { data, error, loading, reload } = useLoad(() => list('clients', { id }), id)
   const [editing, setEditing] = useState(false)
   const client = data?.[0]
+  const projects = useLoad(() => list('projects', { client_id: id }), `p${id}`)
   if (loading) return <p>Loading…</p>
   if (!client) return <p>{error || 'Client not found.'} <Link to="/clients" className="underline">Back</Link></p>
 
@@ -47,6 +48,11 @@ export function ClientDetail() {
         <p><span className="text-muted-foreground">Added: </span>{formatDate(client.created_at)}</p>
       </Card>
       <Button onClick={() => setEditing(true)}>Edit or archive</Button>
+      <Card>
+        <h2 className="font-semibold">Projects</h2>
+        {projects.data?.length === 0 && <p className="text-sm text-muted-foreground">No projects yet.</p>}
+        {projects.data?.map((p) => <Link key={p.id} to={`/projects/${p.id}`} className="flex min-h-11 items-center underline">{p.title}</Link>)}
+      </Card>
       <Card><History match={{ client_id: id }} /></Card>
       {editing && <Sheet title="Edit client" onClose={() => setEditing(false)}>
         <RecordForm fields={fields} initial={client} onSave={async (v) => { await save('clients', v); setEditing(false); await reload() }} />

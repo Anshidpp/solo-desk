@@ -9,8 +9,10 @@ import Settings from '@/pages/Settings'
 import { Login, Register, ForgotPassword, ResetPassword } from '@/pages/auth'
 import { Clients, ClientDetail } from '@/pages/clients'
 import Leads from '@/pages/leads'
+import { Projects, ProjectDetail } from '@/pages/projects'
+import Tasks from '@/pages/tasks'
 
-const built = ['/', '/clients', '/leads', '/settings']
+const built = ['/', '/clients', '/leads', '/settings', '/projects', '/tasks']
 
 export default function App() {
   return (
@@ -27,6 +29,9 @@ export default function App() {
             <Route index element={<Dashboard />} />
             <Route path="/clients" element={<Clients />} />
             <Route path="/clients/:id" element={<ClientDetail />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:id" element={<ProjectDetail />} />
+            <Route path="/tasks" element={<Tasks />} />
             <Route path="/leads" element={<Leads />} />
             <Route path="/settings" element={<Settings />} />
             {[...mainNav, ...moreNav].filter((n) => !built.includes(n.to)).map((n) => (
