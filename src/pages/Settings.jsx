@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { useTheme } from '@/context/ThemeContext'
 import { useAuth } from '@/context/AuthContext'
 import { Button, Card, Input } from '@/components/ui'
 
@@ -7,6 +8,7 @@ const fields = { full_name: 'Full name', business_name: 'Business name', phone: 
 
 export default function Settings() {
   const { user } = useAuth()
+  const { theme, toggle } = useTheme()
   const [profile, setProfile] = useState(null)
   const [message, setMessage] = useState('')
   const [saving, setSaving] = useState(false)
@@ -44,6 +46,12 @@ export default function Settings() {
           </form>
         )}
         <p role="status" className="mt-2 text-sm">{message || (!profile && 'Loading…')}</p>
+      </Card>
+      <Card>
+        <label className="flex min-h-11 items-center justify-between gap-3">
+          Dark mode
+          <input type="checkbox" className="size-6 accent-primary" checked={theme === 'dark'} onChange={toggle} />
+        </label>
       </Card>
       <Button variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button>
     </div>

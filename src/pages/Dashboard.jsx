@@ -18,6 +18,14 @@ export default function Dashboard() {
   const open = data?.tasks.filter((t) => t.status !== 'completed') ?? []
   const due = open.filter((t) => t.due_date).sort((a, b) => a.due_date.localeCompare(b.due_date)).slice(0, 5)
 
+  const week = [6, 5, 4, 3, 2, 1, 0].map((n) => {
+    const day = new Date()
+    day.setDate(day.getDate() - n)
+    const key = format(day, 'yyyy-MM-dd')
+    return [format(day, 'EEE'), data?.tasks.filter((t) => t.completed_at && format(new Date(t.completed_at), 'yyyy-MM-dd') === key).length ?? 0]
+  })
+  const most = Math.max(1, ...week.map(([, n]) => n))
+
   const stats = [
     ['Active projects', data?.projects.filter((p) => !p.archived_at && !['completed', 'cancelled'].includes(p.status)).length, FolderKanban, '/projects'],
     ['Pending tasks', data && open.length, CheckSquare, '/tasks'],
@@ -50,6 +58,19 @@ export default function Dashboard() {
           <Link key={to} to={to} className={cn('grid min-h-12 place-items-center rounded-full text-sm font-medium', i === 0 ? 'bg-foreground text-background' : 'border border-border bg-card')}>{i === 0 ? 'Leads' : label}</Link>
         ))}
       </div>
+      <div className="grid gap-3 lg:grid-cols-2">
+      <Card>
+        <h2 className="font-semibold">Tasks completed, last 7 days</h2>
+        <div className="mt-3 flex h-36 items-end gap-2">
+          {week.map(([day, n]) => (
+            <div key={day} className="flex h-full flex-1 flex-col items-center justify-end gap-1 text-xs">
+              <span>{n}</span>
+              <div className="w-full rounded-t-lg bg-linear-to-b from-[#ffb58f] to-primary-strong" style={{ height: `${Math.max(3, (n / most) * 70)}%` }} />
+              <span className="text-muted-foreground">{day}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
       <Card>
         <h2 className="mb-2 font-semibold">Upcoming deadlines</h2>
         {data && due.length === 0 && <p className="text-sm text-muted-foreground">Nothing due. Add due dates to tasks to see them here.</p>}
@@ -60,6 +81,7 @@ export default function Dashboard() {
           </Link>
         ))}
       </Card>
+      </div>
     </div>
   )
 }

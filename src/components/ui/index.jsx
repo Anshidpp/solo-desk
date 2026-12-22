@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 const variants = {
-  primary: 'bg-primary text-ink hover:bg-primary-strong',
+  primary: 'bg-linear-to-br from-[#ffa070] to-primary-strong text-ink shadow-[0_4px_0_#a8431c,0_10px_18px_rgb(0_0_0/0.18)] active:shadow-[0_1px_0_#a8431c]',
   dark: 'bg-foreground text-background',
   outline: 'border border-border bg-card',
 }
@@ -11,7 +11,7 @@ export function Button({ variant = 'primary', className, ...props }) {
 }
 
 export function Card({ className, ...props }) {
-  return <div className={cn('rounded-3xl border border-border bg-card p-5 shadow-[0_4px_20px_rgb(0_0_0/0.04)]', className)} {...props} />
+  return <div className={cn('glass rounded-3xl border p-5', className)} {...props} />
 }
 
 export function Input({ className, ...props }) {
