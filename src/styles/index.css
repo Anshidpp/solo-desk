@@ -3,12 +3,23 @@
 @theme {
   --color-primary: #F47745;
   --color-primary-strong: #E65F32;
+  --color-ink: #191919;
   --color-background: #F5F5F3;
   --color-card: #FFFFFF;
   --color-foreground: #191919;
   --color-muted-foreground: #6B6B6B;
   --color-border: #EAEAE7;
   --color-success: #239B70;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: #121212;
+  --color-card: #1C1C1C;
+  --color-foreground: #F2F2F0;
+  --color-muted-foreground: #A3A3A0;
+  --color-border: #2E2E2C;
 }
 
 body { @apply bg-background text-foreground font-sans antialiased; }

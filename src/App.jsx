@@ -1,24 +1,34 @@
-import { useEffect, useState } from 'react'
-import { supabase } from '@/lib/supabase'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { ThemeProvider } from '@/context/ThemeContext'
+import AppShell from '@/components/layout/AppShell'
+import ProtectedRoute from '@/components/layout/ProtectedRoute'
+import { mainNav, moreNav } from '@/components/layout/nav'
+import Dashboard from '@/pages/Dashboard'
+import Placeholder from '@/pages/Placeholder'
+import Settings from '@/pages/Settings'
+import { Login, Register, ForgotPassword, ResetPassword } from '@/pages/auth'
 
 export default function App() {
-  const [status, setStatus] = useState('Checking connection…')
-
-  useEffect(() => {
-    // Signed out, so "permission denied" (42501) is the correct, secure result
-    supabase.from('clients').select('id').limit(1).then(({ error }) => {
-      setStatus(error?.code === '42501'
-        ? 'Connected. The database is locked to signed-out visitors.'
-        : `Check setup: ${error?.message ?? 'signed-out access was not blocked'}`)
-    })
-  }, [])
-
   return (
-    <main className="grid min-h-dvh place-items-center p-4">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold">SoloDesk</h1>
-        <p className="mt-2 text-muted-foreground">{status}</p>
-      </div>
-    </main>
+    <ThemeProvider>
+      <Routes>
+        <Route element={<ProtectedRoute guest />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+        </Route>
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppShell />}>
+            <Route index element={<Dashboard />} />
+            {[...mainNav.slice(1), ...moreNav].filter((n) => n.to !== '/settings').map((n) => (
+              <Route key={n.to} path={n.to} element={<Placeholder label={n.label} icon={n.icon} />} />
+            ))}
+            <Route path="/settings" element={<Settings />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Route>
+      </Routes>
+    </ThemeProvider>
   )
 }
